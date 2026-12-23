@@ -15,7 +15,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from scipy import ndimage
 
 from .terrain import CELL_KM, Terrain
 
@@ -45,9 +44,9 @@ class World:
     shifts: np.ndarray  # the true displacement of each sheet, km (x, y)
 
 
-def sheets(shape: tuple[int, int]) -> np.ndarray:
+def sheets(shape: tuple[int, int], layout: tuple[int, int] = SHEETS) -> np.ndarray:
     r, c = np.indices(shape)
-    return (r * SHEETS[0] // shape[0]) * SHEETS[1] + c * SHEETS[1] // shape[1]
+    return (r * layout[0] // shape[0]) * layout[1] + c * layout[1] // shape[1]
 
 
 def _belt(rng, height: float, width: float) -> np.ndarray:
@@ -124,8 +123,3 @@ def survey(w: World, cells: np.ndarray, rng) -> np.ndarray:
     truth = w.mined.ravel()[cells]
     chance = np.where(truth, w.detect.ravel()[cells], w.false_alarm)
     return rng.random(len(cells)) < chance
-
-
-def near(sketch: np.ndarray, km: float) -> np.ndarray:
-    """Cells within `km` of anything the map shows."""
-    return ndimage.distance_transform_edt(~sketch) * CELL_KM <= km
