@@ -33,6 +33,8 @@ The sheets start 1.17 km from their true place on average. After 40 weeks Aman h
 | Half the belts missing from the map, five false belts | 51.5% | 45.3% | 6.2 points [3.0–9.8] | 10 of 12 |
 | Detector misses 30% and gives 8% false alarms, and the planner is not told | 48.0% | 34.8% | 13.2 points [10.3–15.8] | 12 of 12 |
 
+Another machine can end a few finds apart, because two nearly equal cells may swap places and every later week follows from that. The campaign on the page ends at 930 finds here and 911 on GitHub's machines; CI allows five points.
+
 ## Do the risk numbers mean what they say?
 
 Cells of all 24 worlds after the last week, grouped by the risk Aman gave them:
