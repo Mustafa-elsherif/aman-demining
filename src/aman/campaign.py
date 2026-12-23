@@ -23,6 +23,7 @@ WAYS = {
     "Sweep in rows": {"rule": "sweep"},
 }
 SAFE = 0.01  # a cell may be proposed for release below this risk
+DETECT, SLOPE_LOSS, FALSE_ALARM = 0.90, 0.02, 0.03  # the error rates a planner is told
 
 
 @dataclass
@@ -34,6 +35,20 @@ class Log:
     risks: list[np.ndarray] = field(default_factory=list)
     shifts: list[np.ndarray] = field(default_factory=list)
     mined: int = 0
+
+
+def told(t: Terrain) -> np.ndarray:
+    """Chance of a find in a contaminated cell, as stated for the detector on this ground."""
+    return np.clip(DETECT - SLOPE_LOSS * t.slope, 0.5, 0.99)
+
+
+def camp_site(t: Terrain) -> np.ndarray:
+    return np.array([t.shape[1], t.shape[0]]) * CELL_KM / 2
+
+
+def capacity(week: Week) -> int:
+    """Cells the teams could survey in a week if travel took no time."""
+    return week.teams * int(week.hours / week.survey_hours)
 
 
 def _rule(name, b: Belief, sketch, finds, xy):
@@ -50,8 +65,62 @@ def _rule(name, b: Belief, sketch, finds, xy):
     return -off_map + order
 
 
-def camp_site(t: Terrain) -> np.ndarray:
-    return np.array([t.shape[1], t.shape[0]]) * CELL_KM / 2
+def choose(
+    b: Belief, camp, xy, week: Week, weeks_left: int, look: float = LOOK, weight=None, seed: int = 0
+) -> list[np.ndarray]:
+    """Next week's routes: positions in b.cells for each team, in the order to visit them.
+
+    weight multiplies the worth of each cell, for ground the commander needs first."""
+    value = worth(b, weeks_left * capacity(week), look)
+    if weight is not None:
+        value = np.where(value > 0, value * weight, value)
+    top = np.argsort(-value, kind="stable")[: 4 * capacity(week)]
+    return [top[r] for r in plan(np.maximum(value[top], 0), camp, xy[top], week, seed=seed)]
+
+
+class Campaign:
+    """One campaign in progress. step() plans a week, sends the teams and learns from it."""
+
+    def __init__(
+        self,
+        t: Terrain,
+        seed: int,
+        way: str = "Aman",
+        week: Week | None = None,
+        settings: W.Settings | None = None,
+    ):
+        self.opts, self.week = WAYS[way], week or Week()
+        self.world = w = W.make(t, seed, settings)
+        self.rng = np.random.default_rng(10_000 + seed)
+        # The planner is told the detector's stated error rates, not this world's settings.
+        prior = Prior(**self.opts.get("prior", {}))
+        self.belief = b = Belief(w.sketch, w.sheet, t.land, told(t), FALSE_ALARM, prior)
+        self.xy, self.camp = t.xy()[b.cells], camp_site(t)
+        self.truth = w.mined.ravel()[b.cells]
+        self.finds = np.zeros(len(self.truth), bool)
+        self.log = Log(mined=int(self.truth.sum()))
+
+    def step(self, weeks_left: int, settle: bool = True, weight=None) -> dict:
+        b, k = self.belief, len(self.log.found)
+        if rule := self.opts.get("rule"):
+            rank = _rule(rule, b, self.world.sketch, self.finds, self.xy)
+            rank = np.where(b.passes == 0, rank, -np.inf)
+            top = np.argsort(-rank, kind="stable")[: capacity(self.week)]
+            prize = np.linspace(2, 1, len(top))
+            chosen = [top[r] for r in plan(prize, self.camp, self.xy[top], self.week, seed=k)]
+        else:
+            look = self.opts.get("look", LOOK)
+            chosen = choose(b, self.camp, self.xy, self.week, weeks_left, look, weight, k)
+        i = np.concatenate([c for c in chosen if len(c)] or [np.array([], int)]).astype(int)
+        alarm = W.survey(self.world, b.cells[i], self.rng)
+        self.finds[i[alarm & self.truth[i]]] = True
+        b.record(b.cells[i], alarm, settle=settle)
+        self.log.found.append(int(self.finds.sum()))
+        self.log.surveyed.append(int((b.passes > 0).sum()))
+        return {
+            "routes": [b.cells[c].tolist() for c in chosen],
+            "alarms": b.cells[i[alarm]].tolist(),
+        }
 
 
 def run(
@@ -63,42 +132,16 @@ def run(
     settings: W.Settings | None = None,
     keep: bool = False,
 ) -> tuple[Belief, W.World, Log]:
-    opts, week = WAYS[way], week or Week()
-    w = W.make(t, seed, settings)
-    rng = np.random.default_rng(10_000 + seed)
-    # The planner is told the detector's stated error rates, not this world's settings.
-    told = np.clip(0.90 - 0.02 * t.slope, 0.5, 0.99)
-    b = Belief(w.sketch, w.sheet, t.land, told, 0.03, Prior(**opts.get("prior", {})))
-    xy = t.xy()[b.cells]
-    truth = w.mined.ravel()[b.cells]
-    finds, camp = np.zeros(len(truth), bool), camp_site(t)
-    log = Log(mined=int(truth.sum()))
-    per_week = week.teams * int(week.hours / week.survey_hours)
-    pool = 4 * per_week
+    c = Campaign(t, seed, way, week, settings)
     for k in range(weeks):
-        if rule := opts.get("rule"):
-            rank = np.where(b.passes == 0, _rule(rule, b, w.sketch, finds, xy), -np.inf)
-            top = np.argsort(-rank, kind="stable")[:per_week]
-            prize = np.linspace(2, 1, len(top))
-        else:
-            value = worth(b, (weeks - k - 1) * per_week, opts.get("look", LOOK))
-            top = np.argsort(-value, kind="stable")[:pool]
-            prize = np.maximum(value[top], 0)
-        routes = plan(prize, camp, xy[top], week, seed=k)
-        chosen = [top[r] for r in routes]
-        i = np.concatenate([c for c in chosen if len(c)]).astype(int)
-        alarm = W.survey(w, b.cells[i], rng)
-        finds[i[alarm & truth[i]]] = True
-        last = k == weeks - 1
-        b.record(b.cells[i], alarm, settle=last or "rule" not in opts)
-        log.found.append(int(finds.sum()))
-        log.surveyed.append(int((b.passes > 0).sum()))
+        # Rules that never read the belief need it brought up to date only at the end.
+        did = c.step(weeks - k - 1, settle=k == weeks - 1 or "rule" not in c.opts)
         if keep:
-            log.routes.append([b.cells[c].tolist() for c in chosen])
-            log.alarms.append(b.cells[i[alarm]].tolist())
-            log.risks.append(b.risk.copy())
-            log.shifts.append(b.shift_km())
-    return b, w, log
+            c.log.routes.append(did["routes"])
+            c.log.alarms.append(did["alarms"])
+            c.log.risks.append(c.belief.risk.copy())
+            c.log.shifts.append(c.belief.shift_km())
+    return c.belief, c.world, c.log
 
 
 def scores(b: Belief, w: W.World, log: Log) -> dict:
