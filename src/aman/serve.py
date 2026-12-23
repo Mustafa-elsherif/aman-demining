@@ -25,6 +25,10 @@ FILES = {
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/data.js": ("data.js", "text/javascript; charset=utf-8"),
     "/icon.svg": ("icon.svg", "image/svg+xml"),
+    "/relief.webp": ("relief.webp", "image/webp"),
+    "/fonts/changa.woff2": ("fonts/changa.woff2", "font/woff2"),
+    "/fonts/plex-arabic.woff2": ("fonts/plex-arabic.woff2", "font/woff2"),
+    "/fonts/plex-arabic-semibold.woff2": ("fonts/plex-arabic-semibold.woff2", "font/woff2"),
 }
 LOCAL = {"localhost", "127.0.0.1"}
 LIMIT = 4096  # bytes in a request

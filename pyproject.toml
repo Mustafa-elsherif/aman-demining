@@ -23,6 +23,15 @@ aman = "aman.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/aman"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"docs/index.html" = "aman/page_files/index.html"
+"docs/style.css" = "aman/page_files/style.css"
+"docs/app.js" = "aman/page_files/app.js"
+"docs/data.js" = "aman/page_files/data.js"
+"docs/icon.svg" = "aman/page_files/icon.svg"
+"docs/relief.webp" = "aman/page_files/relief.webp"
+"docs/fonts" = "aman/page_files/fonts"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
