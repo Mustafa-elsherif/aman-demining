@@ -27,4 +27,4 @@ It runs as an unprivileged user with a read-only file system and no capabilities
 
 ## What the planning room exposes
 
-`aman serve` listens on 127.0.0.1 only. It answers requests addressed to `localhost` or `127.0.0.1`, serves nine fixed files, and accepts two actions with checked, size-limited JSON. It keeps one campaign in memory and writes nothing to disk. It is a tool for one planner at one machine; it has no accounts, so do not put it on a shared network.
+`aman serve` listens on 127.0.0.1 only. It answers requests addressed to `localhost` or `127.0.0.1`, serves ten fixed files, and accepts two actions with checked, size-limited JSON. It keeps one campaign in memory and writes nothing to disk. It is a tool for one planner at one machine; it has no accounts, so do not put it on a shared network.

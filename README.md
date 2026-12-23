@@ -80,4 +80,4 @@ RELand (Dulce Rubio et al., 2023) and Desk-AId (Cirillo et al., 2024) predict ha
 
 ## Credits
 
-Software: Mustafa ElSherif, MIT licence. Elevation: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Typefaces: Changa and IBM Plex Sans Arabic, SIL Open Font Licence.
+Software: Mustafa ElSherif, MIT licence. Elevation: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Photograph on the page: National Army Museum, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two_sappers_of_the_Royal_Engineers_using_detectors_to_sweep_for_mines,_Egypt,_1942.jpg). Typefaces: Changa and IBM Plex Sans Arabic, SIL Open Font Licence.

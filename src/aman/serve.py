@@ -26,6 +26,7 @@ FILES = {
     "/data.js": ("data.js", "text/javascript; charset=utf-8"),
     "/icon.svg": ("icon.svg", "image/svg+xml"),
     "/relief.webp": ("relief.webp", "image/webp"),
+    "/sappers-1942.webp": ("sappers-1942.webp", "image/webp"),
     "/fonts/changa.woff2": ("fonts/changa.woff2", "font/woff2"),
     "/fonts/plex-arabic.woff2": ("fonts/plex-arabic.woff2", "font/woff2"),
     "/fonts/plex-arabic-semibold.woff2": ("fonts/plex-arabic-semibold.woff2", "font/woff2"),

@@ -30,6 +30,7 @@ packages = ["src/aman"]
 "docs/data.js" = "aman/page_files/data.js"
 "docs/icon.svg" = "aman/page_files/icon.svg"
 "docs/relief.webp" = "aman/page_files/relief.webp"
+"docs/sappers-1942.webp" = "aman/page_files/sappers-1942.webp"
 "docs/fonts" = "aman/page_files/fonts"
 
 [tool.pytest.ini_options]

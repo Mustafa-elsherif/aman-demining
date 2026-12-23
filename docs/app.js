@@ -16,6 +16,8 @@
       countLabel: "الخلايا الملوثة", rivalLabel: "لو تتبعت الفرق ما تعثر عليه فقط", surveyedLabel: "ما مسح من الأرض", errorLabel: "متوسط خطأ الخريطة القديمة",
       sheetsTitle: "تصحيح لوحات الخريطة القديمة", sheetsNote: "لكل لوحة من الأربع: الحلقة هي الإزاحة الحقيقية، والنقطة هي ما استنتجه أمان من نتائج المسح. نصف عرض المربع ٢٫٤ كم.",
       keyTitle: "مفتاح الخريطة", key: ["خلية عثر فيها على تلوث (المحاطة بدائرة: هذا الأسبوع)", "الخريطة القديمة، مرسومة حيث يرى أمان أنها تنتمي", "احتمال التلوث كما يقدره أمان", "المعسكر، منه تخرج الفرق وإليه تعود", "خطوط كنتور كل ٥ أمتار من ارتفاعات حقيقية"],
+      storyTitle: "من ١٩٤٢ إلى اليوم", photoNote: "مهندسون من الجيش الثامن البريطاني يكسحون ممرا بين الألغام في مصر، ١٩٤٢. المتحف الوطني للجيش البريطاني، ملكية عامة (CC0).", photoAlt: "صورة من ١٩٤٢: جندي يمرر كاشف ألغام على الرمل بين شريطين، وآخر يمشي خلفه",
+      story1: "تركت معارك الصحراء الغربية ألغاما بين منخفض القطارة وساحل العلمين، ويتولى سلاح المهندسين تطهيرها. أما الخرائط البريطانية الباقية فقد وصفها مسؤول هندسي عسكري مصري بأنها رسوم تقريبية، وعثر على ألغام في مناطق لا تذكرها.", story2: "من هنا جاءت الفكرة: ألا تقرأ الخريطة كما هي، بل أن تصحح نتائج المسح موضعها أسبوعا بعد أسبوع، فيعود ما رسم عليها مفيدا.", storySource: "المصدر: Mine Action Review، تطهير الألغام ٢٠٢٥، مصر",
       teamsTitle: "مسارات هذا الأسبوع", curveTitle: "ما يعثر عليه كل أسلوب بالجهد نفسه", waysTitle: "ما الذي يصنع الفرق؟", stressTitle: "وحين تسوء الظروف؟",
       stressNote: "الإعدادات نفسها دون إعادة ضبط، مع خرائط أو أجهزة كشف أسوأ.", howTitle: "خطوات العمل", limitsTitle: "ما لا يفعله أمان", tableTitle: "الأرقام في جدول",
       footer: "الارتفاعات: Copernicus DEM GLO-30، © DLR e.V. 2010–2014 و © Airbus Defence and Space GmbH 2014–2018، مقدمة ضمن برنامج كوبرنيكوس من الاتحاد الأوروبي ووكالة الفضاء الأوروبية. البرنامج: مصطفى الشريف، رخصة MIT.",
@@ -37,6 +39,8 @@
       countLabel: "Contaminated cells", rivalLabel: "If teams only followed their finds", surveyedLabel: "Ground surveyed", errorLabel: "Old map's average error",
       sheetsTitle: "Putting the old map's sheets back", sheetsNote: "For each of the four sheets: the ring is the true displacement, the dot is what Aman worked out from the survey results. Each box is 2.4 km from centre to edge.",
       keyTitle: "Key", key: ["Cell found contaminated (circled: this week)", "The old map, drawn where Aman believes it belongs", "Chance of contamination, as Aman estimates it", "Camp, where teams leave from and return to", "Contours every 5 m, from real elevations"],
+      storyTitle: "From 1942 to today", photoNote: "Sappers of the British Eighth Army sweeping a lane between mines, Egypt, 1942. National Army Museum, public domain (CC0).", photoAlt: "A 1942 photograph: a soldier passes a mine detector over the sand between two tapes, another walks behind",
+      story1: "The desert war left mines between the Qattara Depression and the coast at El Alamein, and Egypt's military engineers clear them. An Egyptian military engineering official has described the surviving British maps as sketches, and mines have been found in areas they do not mark.", story2: "That is where the idea came from: not to read the map as it stands, but to let survey results correct where it belongs, week after week, until what was drawn on it is useful again.", storySource: "Source: Mine Action Review, Clearing the Mines 2025, Egypt",
       teamsTitle: "Routes this week", curveTitle: "What each way finds for the same effort", waysTitle: "What makes the difference?", stressTitle: "And when conditions are worse?",
       stressNote: "The same settings, not retuned, with worse maps or detectors.", howTitle: "How it works", limitsTitle: "What Aman does not do", tableTitle: "The numbers in a table",
       footer: "Elevation: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Software: Mustafa ElSherif, MIT licence.",
@@ -247,7 +251,7 @@
   function speak() {
     const x = t(); document.documentElement.lang = state.lang; document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = x[e.dataset.t]; });
-    $("lang").textContent = x.other; $("play").textContent = state.timer ? x.pause : x.play; $("week").setAttribute("aria-label", x.week); canvas.setAttribute("aria-label", x.mapTitle);
+    $("lang").textContent = x.other; $("play").textContent = state.timer ? x.pause : x.play; $("week").setAttribute("aria-label", x.week); canvas.setAttribute("aria-label", x.mapTitle); $("photo").alt = x.photoAlt;
     const colours = { risk: "#c43a28", map: "#2b5a99", routes: "#14604f", truth: "#2a2a22" };
     $("layers").replaceChildren(...Object.keys(colours).map((k) => { const b = el("button"); b.type = "button"; b.dataset.layer = k; b.setAttribute("aria-pressed", state.layers[k]); b.append(swatch(colours[k]), el("span", x.layers[k])); b.onclick = () => { state.layers[k] = !state.layers[k]; b.setAttribute("aria-pressed", state.layers[k]); draw(); }; return b; }));
     const now = $("first").value || "0"; $("first").replaceChildren(...x.areas.map((v, i) => { const o = el("option", v); o.value = i; return o; })); $("first").value = now;
