@@ -10,7 +10,7 @@ that carries what the map missed. Survey results enter through the detector's ow
 rates, so one clean pass lowers a cell's risk without ever making it zero.
 
 The posterior of u is a Laplace approximation on sparse matrices; draws from it are exact
-draws from that approximation (Papaspiliopoulos and Roberts' perturbation trick).
+draws from that approximation (perturbing the right-hand side, Papandreou and Yuille, 2010).
 """
 
 from __future__ import annotations
