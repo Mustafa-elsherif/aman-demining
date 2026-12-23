@@ -1,0 +1,21 @@
+name: Something does not work
+description: A wrong route, a file that will not load, or a page that breaks
+body:
+  - type: markdown
+    attributes:
+      value: "**Never post the location of a real mine or minefield.** Use an invented world, or the files from `aman example`."
+  - type: input
+    id: version
+    attributes: { label: Aman version, and Python version or offline kit name }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: What you did, and what happened }
+    validations: { required: true }
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before sending
+      options:
+        - label: Nothing here shows a real minefield
+          required: true
