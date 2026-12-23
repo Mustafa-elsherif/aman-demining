@@ -4,3 +4,5 @@ __pycache__/
 .ruff_cache/
 data/*.tif
 .venv/
+dist/
+installed/
