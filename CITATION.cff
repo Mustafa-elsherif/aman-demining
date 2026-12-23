@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it.
+title: "Aman: correcting old minefield maps while planning demining survey"
+type: software
+authors:
+  - family-names: ElSherif
+    given-names: Mustafa
+version: 0.1.0
+date-released: "2026-12-24"
+license: MIT
+repository-code: https://github.com/Mustafa-elsherif/aman-demining
+keywords: [humanitarian demining, Bayesian inference, Gaussian Markov random field, active search, team orienteering]
