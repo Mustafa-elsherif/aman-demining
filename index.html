@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Aman plans mine survey in the Western Desert and corrects the old minefield map as teams report back.">
+<title>أمان · Aman</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="title"><h1 data-t="name"></h1><p data-t="tagline"></p></div>
+  <dl class="series">
+    <div><dt data-t="sheetLabel"></dt><dd data-t="sheetName"></dd></div>
+    <div><dt data-t="gridLabel"></dt><dd data-t="gridName"></dd></div>
+  </dl>
+  <button id="lang" type="button"></button>
+</header>
+<p class="stamp" data-t="notice"></p>
+
+<main>
+  <section class="plate" aria-labelledby="h-map">
+    <div class="plate-head"><h2 id="h-map" data-t="mapTitle"></h2><output id="week-label"></output></div>
+    <div class="frame" id="frame"><canvas id="map" role="img"></canvas><div id="tip" class="tip" hidden></div></div>
+    <div class="play"><button id="play" type="button"></button><input id="week" type="range" min="0" value="0"></div>
+    <div class="layers" id="layers" role="group"></div>
+  </section>
+
+  <aside class="margin">
+    <section class="room" id="room" hidden>
+      <h2 data-t="roomTitle"></h2><p data-t="roomNote"></p>
+      <div class="fields">
+        <label><span data-t="worldLabel"></span><input id="world" type="number" min="0" max="999999" step="1" value="2024"></label>
+        <label><span data-t="teamCount"></span><input id="team-count" type="number" min="1" max="12" step="1" value="8"></label>
+        <label class="whole"><span data-t="firstLabel"></span><select id="first"></select></label>
+      </div>
+      <div class="actions"><button id="start" type="button" data-t="start"></button><button id="next" type="button" data-t="next" class="go" disabled></button></div>
+      <p id="room-state" role="status"></p>
+    </section>
+
+    <section class="report">
+      <h2 data-t="reportTitle"></h2>
+      <p class="found"><strong id="found"></strong><span data-t="foundLabel"></span></p>
+      <dl>
+        <div><dt data-t="countLabel"></dt><dd id="count"></dd></div>
+        <div><dt data-t="rivalLabel"></dt><dd id="rival"></dd></div>
+        <div><dt data-t="surveyedLabel"></dt><dd id="surveyed"></dd></div>
+        <div><dt data-t="errorLabel"></dt><dd id="error"></dd></div>
+      </dl>
+    </section>
+
+    <section><h2 data-t="sheetsTitle"></h2><div class="index"><div id="sheets"></div><p data-t="sheetsNote"></p></div></section>
+    <section><h2 data-t="keyTitle"></h2><ul class="key" id="key"></ul></section>
+    <section><h2 data-t="teamsTitle"></h2><ul class="teams" id="teams"></ul></section>
+  </aside>
+</main>
+
+<section class="story" aria-labelledby="h-story">
+  <figure><img src="sappers-1942.webp" width="960" height="782" alt="" id="photo"><figcaption data-t="photoNote"></figcaption></figure>
+  <div><h2 id="h-story" data-t="storyTitle"></h2><p data-t="story1"></p><p data-t="story2"></p><p class="source"><a href="https://www.mineactionreview.org/assets/downloads/Egypt_Clearing_the_Mines_2025.pdf" rel="noopener" data-t="storySource"></a></p></div>
+</section>
+
+<section class="graph" aria-labelledby="h-curve">
+  <h2 id="h-curve" data-t="curveTitle"></h2><p id="curve-note"></p>
+  <div class="legend" id="curve-legend"></div>
+  <div class="plot"><svg id="curve" role="img"></svg><div id="curve-tip" class="tip" hidden></div></div>
+  <details><summary data-t="tableTitle"></summary><div class="scroll"><table id="table"></table></div></details>
+</section>
+<div class="columns">
+  <section aria-labelledby="h-ways"><h2 id="h-ways" data-t="waysTitle"></h2><p id="ways-note"></p><div id="ways" class="bars"></div></section>
+  <section aria-labelledby="h-stress"><h2 id="h-stress" data-t="stressTitle"></h2><p data-t="stressNote"></p><div id="stress" class="pairs"></div></section>
+</div>
+<section class="manual"><h2 data-t="howTitle"></h2><ol id="how"></ol></section>
+<section class="limits"><h2 data-t="limitsTitle"></h2><ul id="limits"></ul></section>
+<footer data-t="footer"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
