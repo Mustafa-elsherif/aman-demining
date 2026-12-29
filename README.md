@@ -5,7 +5,7 @@
 [![ci](https://github.com/Mustafa-elsherif/aman-demining/actions/workflows/ci.yml/badge.svg)](https://github.com/Mustafa-elsherif/aman-demining/actions/workflows/ci.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-3a4030)](LICENSE)
 
-[العربية](README.ar.md)
+[**Open the planning room replay**](https://mustafa-elsherif.github.io/aman-demining/) · [العربية](README.ar.md)
 
 ![A survey campaign near El Alamein, drawn as a map sheet: the old map in blue, finds in red, team routes from the camp](docs/screen.png)
 
